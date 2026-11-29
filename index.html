@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071319">
+  <title>KOS Architecture Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="KOS Tools home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span><strong>KOS</strong><small>TOOLS / COMPATIBILITY</small></span>
+    </a>
+    <div class="status"><span></span> SYSTEM READY</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SOURCE COMPATIBILITY LAB</p>
+        <h1>KOS Architecture <span>Converter</span></h1>
+      </div>
+      <p class="hero-copy">Analyze C, C++, and assembly source for Intel ↔ AMD compatibility issues. This is a source-code analyzer, not a binary translator.</p>
+    </section>
+
+    <section class="direction-panel glass" aria-label="Conversion direction">
+      <article class="vendor-card active" id="fromCard">
+        <span class="vendor-icon" id="fromIcon">i</span>
+        <div><small>FROM</small><strong id="fromName">Intel</strong></div>
+      </article>
+
+      <button class="swap-button" id="swapBtn" type="button" aria-label="Swap conversion direction" title="Swap direction">
+        <span>SWAP</span><b aria-hidden="true">⇄</b>
+      </button>
+
+      <article class="vendor-card" id="toCard">
+        <div class="vendor-align"><small>TO</small><strong id="toName">AMD</strong></div>
+        <span class="vendor-icon amd" id="toIcon">A</span>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="editor-panel glass">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Source &amp; Configuration</h2></div>
+          <button class="text-button" id="exampleBtn" type="button">Example code <span>⌄</span></button>
+        </div>
+
+        <div class="editor-shell">
+          <div class="editor-toolbar">
+            <span id="languageLabel">C++ / Assembly</span>
+            <span id="lineCount">0 lines</span>
+          </div>
+          <textarea id="codeInput" spellcheck="false" aria-label="Source code and compiler flags" placeholder="Paste C, C++, assembly, or compiler flags here...
+
+Example:
+-march=native
+_mm256_loadu_ps(data)
+"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="primary-button" id="analyzeBtn" type="button">
+            <span>Analyze Compatibility</span><b aria-hidden="true">→</b>
+          </button>
+          <button class="clear-button" id="clearBtn" type="button">Clear</button>
+        </div>
+        <p class="error-message" id="errorMessage" role="alert"></p>
+      </article>
+
+      <article class="report-panel glass" id="reportPanel">
+        <div class="panel-heading">
+          <div><span class="step">02</span><h2>Compatibility Report</h2></div>
+          <span class="report-status idle" id="reportStatus">AWAITING INPUT</span>
+        </div>
+
+        <div id="emptyReport" class="empty-report">
+          <div class="scan-ring"><span></span></div>
+          <h3>Ready to analyze</h3>
+          <p>Paste source code or compiler flags, then run the compatibility scan.</p>
+        </div>
+
+        <div id="reportResults" class="report-results hidden" aria-live="polite">
+          <div class="score-grid">
+            <div class="score-card">
+              <small>COMPATIBILITY SCORE</small>
+              <div><strong id="scoreValue">100</strong><span>/100</span></div>
+            </div>
+            <div class="counts-card">
+              <div><span class="count-dot error-dot"></span><small>Critical</small><strong id="criticalCount">0</strong></div>
+              <div><span class="count-dot warn-dot"></span><small>Warnings</small><strong id="warningCount">0</strong></div>
+              <div><span class="count-dot good-dot"></span><small>Passed</small><strong id="passCount">0</strong></div>
+            </div>
+          </div>
+
+          <div class="finding-list" id="findingList"></div>
+
+          <div class="config-card">
+            <div class="config-heading">
+              <h3>Suggested Build Configuration</h3>
+              <button class="icon-button" id="copyConfigBtn" type="button" title="Copy configuration">⧉</button>
+            </div>
+            <pre id="configOutput"></pre>
+          </div>
+
+          <div class="report-actions">
+            <button class="secondary-button" id="copyReportBtn" type="button">Copy report</button>
+            <button class="secondary-button" id="downloadReportBtn" type="button">Download .txt</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="info-strip">
+      <span>INTEL &amp; AMD MAINSTREAM DESKTOPS</span>
+      <b>Both commonly use x86-64</b>
+      <p>Source analysis only · No executable binary conversion</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
